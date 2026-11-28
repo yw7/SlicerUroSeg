@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UroSeg</class>
+ <widget class="qMRMLWidget" name="UroSeg">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>320</width><height>600</height></rect></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="ctkCollapsibleButton" name="inputsCollapsibleButton">
+     <property name="text"><string>Inputs</string></property>
+     <layout class="QFormLayout" name="formLayout_Inputs">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_InputVolume"><property name="text"><string>Input:</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_Input">
+        <item>
+         <widget class="qMRMLNodeComboBox" name="inputVolumeSelector">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Ignored" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+          </property>
+          <property name="toolTip"><string>Input CT or MRI of the pelvis.</string></property>
+          <property name="nodeTypes"><stringlist notr="true"><string>vtkMRMLScalarVolumeNode</string></stringlist></property>
+          <property name="showChildNodeTypes"><bool>false</bool></property>
+          <property name="noneEnabled"><bool>false</bool></property>
+          <property name="addEnabled"><bool>false</bool></property>
+          <property name="removeEnabled"><bool>false</bool></property>
+          <property name="renameEnabled"><bool>false</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="inputVolumeFileButton">
+          <property name="text"><string>...</string></property>
+          <property name="toolTip"><string>Load from file</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="visibleInputButton">
+          <property name="text"><string>Eye</string></property>
+           <property name="checkable"><bool>true</bool></property>
+          <property name="toolTip"><string>Toggle visibility of the Input Volume.</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="show3DInputButton">
+          <property name="text"><string>3D</string></property>
+           <property name="checkable"><bool>true</bool></property>
+          <property name="toolTip"><string>Toggle 3D visibility of the Input Volume.</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_Model"><property name="text"><string>Model:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="modelComboBox">
+        <property name="toolTip"><string>UroSeg model to run (e.g. prostate: whole gland, transition zone and peripheral zone).</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="ctkCollapsibleButton" name="outputsCollapsibleButton">
+     <property name="text"><string>Outputs</string></property>
+     <layout class="QFormLayout" name="formLayout_Outputs">
+      <item row="0" column="0" colspan="2">
+       <widget class="QCheckBox" name="applyTerminologyCheckBox">
+        <property name="text"><string>Apply anatomical terminology</string></property>
+        <property name="checked"><bool>true</bool></property>
+        <property name="toolTip"><string>If checked, segment names will be renamed to anatomical terms (e.g. prostate_tz). If unchecked, original labels are kept.</string></property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_Segmentation"><property name="text"><string>Segmentation:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_Segmentation">
+        <item>
+         <widget class="qMRMLNodeComboBox" name="outputSegmentationSelector">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Ignored" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+          </property>
+          <property name="toolTip"><string>Store the segmentation result.</string></property>
+          <property name="nodeTypes"><stringlist notr="true"><string>vtkMRMLSegmentationNode</string></stringlist></property>
+          <property name="showChildNodeTypes"><bool>false</bool></property>
+          <property name="baseName"><string>UroSeg</string></property>
+          <property name="noneEnabled"><bool>true</bool></property>
+          <property name="addEnabled"><bool>true</bool></property>
+          <property name="removeEnabled"><bool>true</bool></property>
+          <property name="renameEnabled"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="loadSegmentationFileButton">
+          <property name="text"><string>...</string></property>
+          <property name="toolTip"><string>Load from file</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="visibleSegmentationButton">
+          <property name="text"><string>Eye</string></property>
+           <property name="checkable"><bool>true</bool></property>
+          <property name="toolTip"><string>Toggle visibility of the segmentation.</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="show3DSegmentationButton">
+          <property name="text"><string>3D</string></property>
+           <property name="checkable"><bool>true</bool></property>
+          <property name="toolTip"><string>Toggle 3D visibility of the segmentation.</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_Volumes"><property name="text"><string>Volumes:</string></property></widget>
+      </item>
+      <item row="2" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_Volumes">
+        <item>
+         <widget class="qMRMLNodeComboBox" name="outputVolumesTableSelector">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Ignored" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+          </property>
+          <property name="toolTip"><string>Optional table to store the volume (mm³ and mL) of each structure.</string></property>
+          <property name="nodeTypes"><stringlist notr="true"><string>vtkMRMLTableNode</string></stringlist></property>
+          <property name="showChildNodeTypes"><bool>false</bool></property>
+          <property name="baseName"><string>UroSeg_volumes</string></property>
+          <property name="noneEnabled"><bool>true</bool></property>
+          <property name="addEnabled"><bool>true</bool></property>
+          <property name="removeEnabled"><bool>true</bool></property>
+          <property name="renameEnabled"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="showVolumesTableButton">
+          <property name="text"><string>Show</string></property>
+          <property name="toolTip"><string>Show the volumes table.</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_Iso"><property name="text"><string>Isotropic output:</string></property></widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QCheckBox" name="isoCheckBox">
+        <property name="text"><string/></property>
+        <property name="toolTip"><string>Keep the output at 1mm^3 isotropic resolution (as used by the model) instead of resampling back to the input space.</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="ctkCollapsibleButton" name="advancedCollapsibleButton">
+     <property name="text"><string>Advanced</string></property>
+     <property name="collapsed"><bool>true</bool></property>
+     <layout class="QFormLayout" name="formLayout_Advanced">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_Device"><property name="text"><string>Device:</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="deviceComboBox">
+        <property name="toolTip"><string>Compute device. Auto uses CUDA GPU (or Apple Silicon GPU on macOS) if available, otherwise CPU. Choose CPU if GPU memory is insufficient.</string></property>
+        <item><property name="text"><string>auto</string></property></item>
+        <item><property name="text"><string>cuda</string></property></item>
+        <item><property name="text"><string>mps</string></property></item>
+        <item><property name="text"><string>cpu</string></property></item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_Package"><property name="text"><string>UroSeg Python package:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QPushButton" name="packageUpgradeButton">
+        <property name="text"><string>Force reinstall</string></property>
+        <property name="toolTip"><string>Force re-installation of the UroSeg Python package.</string></property>
+       </widget>
+      </item>
+      <item row="2" column="0" colspan="2">
+       <widget class="QPushButton" name="packageInfoUpdateButton">
+        <property name="text"><string>Get UroSeg package information</string></property>
+        <property name="toolTip"><string>Check the currently installed version of the UroSeg package.</string></property>
+       </widget>
+      </item>
+      <item row="3" column="0" colspan="2">
+       <widget class="ctkFittedTextBrowser" name="packageInfoTextBrowser">
+        <property name="collapsed"><bool>false</bool></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="applyButton">
+     <property name="enabled"><bool>false</bool></property>
+     <property name="text"><string>Apply</string></property>
+     <property name="toolTip"><string>Run the segmentation algorithm with the selected inputs and settings.</string></property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer_Predict">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QPlainTextEdit" name="statusLabel">
+     <property name="lineWrapMode"><enum>QPlainTextEdit::NoWrap</enum></property>
+     <property name="readOnly"><bool>true</bool></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget><class>ctkCollapsibleButton</class><extends>QWidget</extends><header>ctkCollapsibleButton.h</header><container>1</container></customwidget>
+  <customwidget><class>ctkFittedTextBrowser</class><extends>QTextBrowser</extends><header>ctkFittedTextBrowser.h</header></customwidget>
+  <customwidget><class>qMRMLNodeComboBox</class><extends>QWidget</extends><header>qMRMLNodeComboBox.h</header></customwidget>
+  <customwidget><class>qMRMLWidget</class><extends>QWidget</extends><header>qMRMLWidget.h</header><container>1</container></customwidget>
+ </customwidgets>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>UroSeg</sender>
+   <signal>mrmlSceneChanged(vtkMRMLScene*)</signal>
+   <receiver>inputVolumeSelector</receiver>
+   <slot>setMRMLScene(vtkMRMLScene*)</slot>
+  </connection>
+  <connection>
+   <sender>UroSeg</sender>
+   <signal>mrmlSceneChanged(vtkMRMLScene*)</signal>
+   <receiver>outputSegmentationSelector</receiver>
+   <slot>setMRMLScene(vtkMRMLScene*)</slot>
+  </connection>
+  <connection>
+   <sender>UroSeg</sender>
+   <signal>mrmlSceneChanged(vtkMRMLScene*)</signal>
+   <receiver>outputVolumesTableSelector</receiver>
+   <slot>setMRMLScene(vtkMRMLScene*)</slot>
+  </connection>
+ </connections>
+</ui>
