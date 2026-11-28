@@ -11,7 +11,10 @@ from slicer.ScriptedLoadableModule import *
 from slicer.util import VTKObservationMixin
 
 # Models offered when the uroseg package is not installed yet (the list is read from uroseg once it is installed)
-DEFAULT_MODELS = ["prostate", "bladder"]
+DEFAULT_MODELS = ["prostate"]
+
+# UroSeg models not offered yet (weights not released)
+HIDDEN_MODELS = {"bladder"}
 
 # Label maps used when the uroseg package cannot be imported. Region entries (lists) are named after their first label.
 DEFAULT_LABELS = {
@@ -36,7 +39,7 @@ class UroSeg(ScriptedLoadableModule):
         self.parent.dependencies = []
         self.parent.contributors = ["Yehuda Warszawer (Shaare Zedek Medical Center)"]
         self.parent.helpText = _("""
-3D Slicer extension for fully automatic segmentation of urological anatomy (prostate and its zones, bladder) in CT and MRI using the UroSeg AI models.
+3D Slicer extension for fully automatic segmentation of urological anatomy (prostate and its zones) in CT and MRI using the UroSeg AI models.
 See more information in the <a href="https://github.com/yw7/SlicerUroSeg">extension documentation</a>.
 """)
         self.parent.acknowledgementText = _("""
@@ -615,8 +618,8 @@ class InstallError(Exception):
 class UroSegLogic(ScriptedLoadableModuleLogic):
     # UroSeg is not published on PyPI; it is installed from a pinned GitHub snapshot.
     # The package version comes from setuptools-scm, which cannot read it from an archive, so it is set explicitly.
-    uroSegCommit = "e04fd4e89dc2e2a2e80de29ddd5a8b3de40183cc"
-    uroSegVersion = "0.0.0+ge04fd4e"
+    uroSegCommit = "8e50e9d850c0737cd824790aecb92db03f6cf0be"
+    uroSegVersion = "0.0.0+g8e50e9d"
 
     def __init__(self):
         ScriptedLoadableModuleLogic.__init__(self)
@@ -651,7 +654,7 @@ class UroSegLogic(ScriptedLoadableModuleLogic):
     def availableModels(self):
         try:
             from uroseg.pipelines import list_pipelines
-            models = list_pipelines()
+            models = [m for m in list_pipelines() if m not in HIDDEN_MODELS]
             if models:
                 return models
         except Exception:

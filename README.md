@@ -1,6 +1,6 @@
 # Slicer module for UroSeg
 
-<img width="1470" height="700" alt="UroSeg segmentation preview" src="https://github.com/user-attachments/assets/f0620729-ade3-4409-b4d8-12974ae88c7e" />
+<img width="1470" height="700" alt="UroSeg segmentation preview" src="https://github.com/user-attachments/assets/c8af9851-a7b8-4de1-bffc-db45839e1f59" />
 
 3D Slicer extension for fully automatic segmentation of urological anatomy in CT and MRI using the [UroSeg AI models](https://github.com/yw7/UroSeg).
 
@@ -13,7 +13,6 @@
 | Model | Modality | Segments |
 |-------|----------|----------|
 | `prostate` | CT/MRI | transition zone (`prostate_tz`), peripheral zone (`prostate_pz`); whole-gland volume reported in the volumes table |
-| `bladder` | CT | urinary bladder (`bladder`) |
 
 The model list is read from the installed UroSeg package, so new UroSeg models appear automatically after the package is updated.
 
@@ -80,4 +79,7 @@ If you use this extension in your research, please cite:
 ## Notes for developers
 
 - UroSeg is not on PyPI; the extension installs it with `pip install --no-deps` from a pinned GitHub commit (`UroSegLogic.uroSegCommit`). Bump that commit to ship a newer UroSeg.
-- Inference runs `Resources/Scripts/uroseg_runner.py` in a separate `PythonSlicer` process. The runner lets nnU-Net fall back to the base `nnUNetTrainer` when the AugLab training class is not installed (it only affects training), so AugLab and its training-only dependencies are not installed in Slicer.
+- Models listed in `HIDDEN_MODELS` in `UroSeg.py` (currently `bladder`, weights not released) are not offered in the model selector.
+- Inference runs `Resources/Scripts/uroseg_runner.py` in a separate `PythonSlicer` process. The runner:
+    - lets nnU-Net fall back to the base `nnUNetTrainer` when the AugLab training class is not installed, for both nnunetv2 < 2.7 and >= 2.7 (Slicer's NNUNet extension installs the latest nnunetv2, where the trainer lookup moved to `recursive_find_trainer_class_by_name`);
+    - picks the fold folder that contains a checkpoint, because the prostate weight archive has folders that differ only in letter case (`Dataset101_Prostate`, `Dataset101_prostate`), which stay separate on Linux.

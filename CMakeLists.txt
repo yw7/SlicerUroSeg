@@ -7,9 +7,9 @@ project(UroSeg)
 set(EXTENSION_HOMEPAGE "https://github.com/yw7/SlicerUroSeg")
 set(EXTENSION_CATEGORY "Segmentation")
 set(EXTENSION_CONTRIBUTORS "Dr. Yehuda Warszawer (Shaare Zedek Medical Center)")
-set(EXTENSION_DESCRIPTION "3D Slicer extension for fully automatic segmentation of urological anatomy (prostate with transition and peripheral zones, bladder) in CT and MRI using the UroSeg AI models. License: LGPL-3.0.")
+set(EXTENSION_DESCRIPTION "3D Slicer extension for fully automatic segmentation of urological anatomy (prostate with transition and peripheral zones) in CT and MRI using the UroSeg AI models. License: LGPL-3.0.")
 set(EXTENSION_ICONURL "https://raw.githubusercontent.com/yw7/SlicerUroSeg/main/UroSeg/Resources/Icons/UroSeg.png")
-set(EXTENSION_SCREENSHOTURLS "https://github.com/user-attachments/assets/f0620729-ade3-4409-b4d8-12974ae88c7e")
+set(EXTENSION_SCREENSHOTURLS "https://github.com/user-attachments/assets/c8af9851-a7b8-4de1-bffc-db45839e1f59")
 set(EXTENSION_DEPENDS "PyTorch NNUNet")
 
 #-----------------------------------------------------------------------------
