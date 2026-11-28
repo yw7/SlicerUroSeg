@@ -80,6 +80,4 @@ If you use this extension in your research, please cite:
 
 - UroSeg is not on PyPI; the extension installs it with `pip install --no-deps` from a pinned GitHub commit (`UroSegLogic.uroSegCommit`). Bump that commit to ship a newer UroSeg.
 - Models listed in `HIDDEN_MODELS` in `UroSeg.py` (currently `bladder`, weights not released) are not offered in the model selector.
-- Inference runs `Resources/Scripts/uroseg_runner.py` in a separate `PythonSlicer` process. The runner:
-    - lets nnU-Net fall back to the base `nnUNetTrainer` when the AugLab training class is not installed, for both nnunetv2 < 2.7 and >= 2.7 (Slicer's NNUNet extension installs the latest nnunetv2, where the trainer lookup moved to `recursive_find_trainer_class_by_name`);
-    - picks the fold folder that contains a checkpoint, because the prostate weight archive has folders that differ only in letter case (`Dataset101_Prostate`, `Dataset101_prostate`), which stay separate on Linux.
+- Inference runs `Resources/Scripts/uroseg_runner.py` in a separate `PythonSlicer` process. AugLab is not needed for inference (UroSeg falls back to the default `nnUNetTrainer`). The runner prefers the fold folder that contains a checkpoint, because earlier prostate weight archives had folders that differ only in letter case (`Dataset101_Prostate`, `Dataset101_prostate`), which stay separate on Linux.

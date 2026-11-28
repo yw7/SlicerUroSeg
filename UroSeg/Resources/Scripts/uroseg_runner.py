@@ -2,53 +2,13 @@
 
 Usage: PythonSlicer uroseg_runner.py <uroseg arguments...>
 
-UroSeg models are trained with AugLab trainers (e.g. nnUNetTrainerDAExtGPU).
-nnU-Net looks the trainer class up by name when it restores a trained model,
-but at inference time only ``build_network_architecture`` is used, which these
-trainers inherit unchanged from ``nnUNetTrainer``. To avoid installing AugLab
-and its training-only dependencies (kornia, torchio, ...) into Slicer, a
-trainer class that cannot be found falls back to the base ``nnUNetTrainer``.
+Weight archives released before the fix contain folders that differ only in letter case
+(Dataset101_Prostate, Dataset101_prostate). They are merged on Windows and macOS but stay
+separate on Linux, where UroSeg could pick the folder without the checkpoint. Users who
+installed such an archive keep it, so the fold folder holding a checkpoint is preferred.
 """
 
 import sys
-
-
-def _patch_trainer_lookup():
-    try:
-        import nnunetv2.inference.predict_from_raw_data as predict_module
-    except ImportError:
-        return
-
-    def base_trainer(class_name):
-        from nnunetv2.training.nnUNetTrainer.nnUNetTrainer import nnUNetTrainer
-
-        print(f"Trainer class {class_name} is not installed, using nnUNetTrainer for inference.")
-        return nnUNetTrainer
-
-    if hasattr(predict_module, "recursive_find_trainer_class_by_name"):
-        # nnunetv2 >= 2.7
-        original_find_trainer = predict_module.recursive_find_trainer_class_by_name
-
-        def find_trainer_with_fallback(trainer_name, *args, **kwargs):
-            try:
-                found = original_find_trainer(trainer_name, *args, **kwargs)
-            except Exception:
-                found = None
-            return found if found is not None else base_trainer(trainer_name)
-
-        predict_module.recursive_find_trainer_class_by_name = find_trainer_with_fallback
-
-    if hasattr(predict_module, "recursive_find_python_class"):
-        # nnunetv2 < 2.7
-        original_find = predict_module.recursive_find_python_class
-
-        def find_with_fallback(folder, class_name, current_module, *args, **kwargs):
-            found = original_find(folder, class_name, current_module, *args, **kwargs)
-            if found is None and class_name.startswith("nnUNetTrainer"):
-                found = base_trainer(class_name)
-            return found
-
-        predict_module.recursive_find_python_class = find_with_fallback
 
 
 def _patch_fold_dir_lookup():
@@ -77,7 +37,6 @@ def _patch_fold_dir_lookup():
 
 
 def main():
-    _patch_trainer_lookup()
     _patch_fold_dir_lookup()
     from uroseg.cli import main as uroseg_main
 

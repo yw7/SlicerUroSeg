@@ -618,8 +618,8 @@ class InstallError(Exception):
 class UroSegLogic(ScriptedLoadableModuleLogic):
     # UroSeg is not published on PyPI; it is installed from a pinned GitHub snapshot.
     # The package version comes from setuptools-scm, which cannot read it from an archive, so it is set explicitly.
-    uroSegCommit = "8e50e9d850c0737cd824790aecb92db03f6cf0be"
-    uroSegVersion = "0.0.0+g8e50e9d"
+    uroSegCommit = "617a2603da3620df804849ddb3d38df4db7c0563"
+    uroSegVersion = "0.0.0+g617a260"
 
     def __init__(self):
         ScriptedLoadableModuleLogic.__init__(self)
