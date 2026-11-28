@@ -896,6 +896,8 @@ class UroSegLogic(ScriptedLoadableModuleLogic):
             return
         # Progress bars (tqdm) redraw the current line using '\r'; show them in place instead of appending
         self.processOutputBuffer += self.processRunner.readAllStandardOutput().data().decode('utf-8', errors='replace')
+        # Remove terminal control sequences (e.g. cursor movement used by nested progress bars)
+        self.processOutputBuffer = re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', self.processOutputBuffer)
         parts = re.split(r'(\r\n|\n|\r)', self.processOutputBuffer)
         self.processOutputBuffer = parts.pop()
         for line, terminator in zip(parts[::2], parts[1::2]):
