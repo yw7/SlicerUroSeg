@@ -617,9 +617,8 @@ class InstallError(Exception):
 
 class UroSegLogic(ScriptedLoadableModuleLogic):
     # UroSeg is not published on PyPI; it is installed from a pinned GitHub tag.
-    # The package version comes from setuptools-scm, which cannot read it from an archive, so it is set explicitly.
+    # Use the tag as the package version for setuptools-scm when installing from the archive.
     uroSegTag = "20261218"
-    uroSegVersion = f"0.0.0+{uroSegTag}"
 
     def __init__(self):
         ScriptedLoadableModuleLogic.__init__(self)
@@ -753,7 +752,7 @@ class UroSegLogic(ScriptedLoadableModuleLogic):
             cmd += ["--force-reinstall"]
         cmd.append(self.uroSegPythonPackageDownloadUrl)
         env = slicer.util.startupEnvironment()
-        env["SETUPTOOLS_SCM_PRETEND_VERSION_FOR_UROSEG"] = self.uroSegVersion
+        env["SETUPTOOLS_SCM_PRETEND_VERSION_FOR_UROSEG"] = self.uroSegTag
         self.log(_("Installing UroSeg from {url}").format(url=self.uroSegPythonPackageDownloadUrl))
         proc = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in proc.stdout.splitlines():
